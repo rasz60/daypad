@@ -12,6 +12,8 @@ import (
 
 	"github.com/rasz60/daypad/backend/internal/config"
 	"github.com/rasz60/daypad/backend/internal/platform/auth"
+	"github.com/rasz60/daypad/backend/internal/platform/crypto"
+	"github.com/rasz60/daypad/backend/internal/provider"
 	"github.com/rasz60/daypad/backend/internal/repository/postgres"
 	transport "github.com/rasz60/daypad/backend/internal/transport/http"
 	"github.com/rasz60/daypad/backend/internal/usecase"
@@ -44,16 +46,22 @@ func run() error {
 	}
 	defer pool.Close()
 
+	sealer, err := crypto.NewSealer(cfg.TokenKey)
+	if err != nil {
+		return err
+	}
+
 	// 의존성 조립: repository → usecase → transport.
-	users := postgres.NewUserRepository(pool)
-	friends := postgres.NewFriendRepository(pool)
+	studio := usecase.NewStudio(postgres.NewStudioRepository(pool), sealer, cfg.CallbackURL,
+		provider.NewYouTube(cfg.GoogleClientID, cfg.GoogleClientSecret),
+		provider.NewInstagram(cfg.IGAppID, cfg.IGAppSecret, cfg.IGGraphVersion),
+	)
+	go studio.RunScheduler(ctx, cfg.SyncHourKST)
+
 	router := transport.NewRouter(transport.Deps{
 		Config:   cfg,
 		Verifier: auth.NewVerifier(cfg.SupabaseURL),
-		Account:  usecase.NewAccount(users),
-		Diary:    usecase.NewDiary(postgres.NewEntryRepository(pool)),
-		Calendar: usecase.NewCalendar(postgres.NewEventRepository(pool), friends),
-		Friends:  usecase.NewFriends(users, friends),
+		Studio:   studio,
 	})
 
 	server := &http.Server{

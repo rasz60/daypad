@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "마이데이",
-    "slug": "day",
-    "scheme": "day",
-    "version": "0.1.0",
+    "name": "스튜디오",
+    "slug": "studio",
+    "scheme": "studio",
+    "version": "2.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -25,15 +25,15 @@
     "web": {
       "bundler": "metro",
       "output": "single",
-      "name": "마이데이",
-      "themeColor": "#ffffff"
+      "name": "스튜디오",
+      "themeColor": "#cfe0ec"
     },
     "plugins": [
       "expo-router",
       "expo-font"
     ],
     "experiments": {
-      "baseUrl": "/day",
+      "baseUrl": "/studio",
       "typedRoutes": false
     },
     "icon": "./assets/icon.png"

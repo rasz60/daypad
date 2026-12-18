@@ -22,14 +22,14 @@
         height: 100%;
         flex: 1;
       }
-      /* 앱 바탕(낮 숲 / 밤 숲) — src/theme.ts 의 bg */
-      body { background: #bfe0b4; }
-      @media (prefers-color-scheme: dark) { body { background: #0c1712; } }
+      /* 앱 바탕(낮 / 밤) — src/theme.ts 의 bg */
+      body { background: #cfe0ec; }
+      @media (prefers-color-scheme: dark) { body { background: #0f1f30; } }
     </style>
     <!-- 한글 글꼴: 포털과 같은 Pretendard (웹에서만, theme.ts 의 fonts.sans) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#cfe0ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1f30" media="(prefers-color-scheme: dark)" />
     <!-- 첫 화면 로딩: ae:p 포털의 로딩 화면(ae2p shared/loader.ts)과 같은 모양. 포털에서 넘어올 때 화면이 끊기지 않게 -->
     <style>.aep-ld { position: fixed; inset: 0; z-index: 2147483646; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #d5e0dc; color: #1c2631; font: 700 14px/1.4 'Galmuri11', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: .02em; animation: aep-ld-in .2s steps(3) both; --px-ink: #1f2d3a; } .aep-ld p { margin: 0; } /* 자판기 꺼내는 곳: 앱 아이콘이 툭 떨어져 들어간다 */ .aep-ld-drop { position: relative; width: 120px; height: 112px; } .aep-ld-logo { position: absolute; left: 36px; top: 0; width: 48px; height: 48px; animation: aep-ld-fall 1.4s steps(7) infinite; } .aep-ld-logo svg { width: 100%; height: 100%; display: block; } .aep-ld-tray { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: #26384a; border: 3px solid #1f2d3a; border-top-color: #9fb4c4; } .aep-ld-tray::before { content: ''; position: absolute; left: 14px; right: 14px; top: 10px; height: 4px; background: #0e1620; } .aep-ld-ae { width: 96px; height: auto; overflow: visible; display: block; animation: aep-ld-hop .9s steps(2) infinite; } @keyframes aep-ld-in { from { opacity: 0; } } @keyframes aep-ld-fall { 0% { transform: translateY(0); } 65% { transform: translateY(44px); } 78% { transform: translateY(36px); } 90%, 100% { transform: translateY(44px); } } @keyframes aep-ld-hop { 50% { transform: translateY(-8px); } } @media (prefers-color-scheme: dark) { .aep-ld { background: #131c25; color: #f1f5f8; --px-ink: #05090d; } .aep-ld-tray { border-color: #05090d; border-top-color: #34495e; } } @media (prefers-reduced-motion: reduce) { .aep-ld, .aep-ld-logo, .aep-ld-ae { animation: none; } .aep-ld-logo { transform: translateY(44px); } }</style>
   </head>
@@ -41,7 +41,7 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-    <!-- ae:p 앱 전환 버튼 (포털이 /shell/switcher.js 로 제공). 아래 탭 바와 겹치지 않게 오른쪽 위 -->
+    <!-- ae:p 앱 전환 버튼 (포털이 /shell/switcher.js 로 제공). 머리 오른쪽 56px 를 비워 둔 자리 -->
     <aep-switcher position="top-right" offset="12"></aep-switcher>
     <script type="module" src="/shell/switcher.js"></script>
   </body>

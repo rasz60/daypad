@@ -10,10 +10,10 @@ import { useTheme } from '@/theme';
 
 // 웹 전용 전역 CSS: 바탕색, 키보드 포커스 고리, 모션 줄이기
 const WEB_CSS = `
-html, body { background: #bfe0b4; }
-@media (prefers-color-scheme: dark) { html, body { background: #0c1712; color-scheme: dark; } }
-[role='button'], [role='tab'] { touch-action: manipulation; }
-[role='button']:focus-visible, [role='tab']:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px dashed #ff7a1a; outline-offset: 2px; }
+html, body { background: #cfe0ec; -webkit-font-smoothing: none; }
+@media (prefers-color-scheme: dark) { html, body { background: #0f1f30; color-scheme: dark; } }
+[role='button'], [role='tab'], [role='radio'], [role='link'] { touch-action: manipulation; cursor: pointer; }
+[role='button']:focus-visible, [role='tab']:focus-visible, [role='radio']:focus-visible, [role='link']:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #2b6fd6; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 `;
 
@@ -34,6 +34,7 @@ const RootLayout = () => {
     Galmuri11: require('galmuri/dist/Galmuri11.ttf'),
     Galmuri11Bold: require('galmuri/dist/Galmuri11-Bold.ttf'),
     Galmuri14: require('galmuri/dist/Galmuri14.ttf'),
+    GalmuriMono11: require('galmuri/dist/GalmuriMono11.ttf'),
   });
   useWebStyles();
 

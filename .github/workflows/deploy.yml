@@ -64,7 +64,7 @@ jobs:
             CGO_ENABLED=0 GOOS=linux GOARCH=$arch go build -trimpath -ldflags="-s -w" -o "$GITHUB_WORKSPACE/bundle/bin/day-api-linux-$arch" ./cmd/api
           done
 
-      - name: Expo 웹 빌드 (/day)
+      - name: Expo 웹 빌드 (/studio)
         working-directory: app
         env:
           EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}

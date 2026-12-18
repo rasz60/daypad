@@ -3,10 +3,10 @@ import { Platform } from 'react-native';
 import { supabase } from '@/api/supabase';
 import type { ApiError } from '@/types';
 
-// 웹 배포본은 포털과 같은 도메인의 /api/day (Caddy 가 Go 백엔드로 넘긴다).
+// 웹 배포본은 포털과 같은 도메인의 /api/studio (Caddy 가 Go 백엔드로 넘긴다).
 // 네이티브 앱·로컬 개발은 EXPO_PUBLIC_API_BASE_URL 로 전체 주소를 준다.
 export const API_BASE_URL = (
-  process.env.EXPO_PUBLIC_API_BASE_URL ?? (Platform.OS === 'web' ? '/api/day' : 'http://localhost:8093')
+  process.env.EXPO_PUBLIC_API_BASE_URL ?? (Platform.OS === 'web' ? '/api/studio' : 'http://localhost:8093')
 ).replace(/\/$/, '');
 
 export class HttpError extends Error {
@@ -26,7 +26,7 @@ interface RequestOptions {
   query?: Record<string, string | number | undefined>;
 }
 
-// API_BASE_URL 에 경로가 붙어 있을 수 있어(/api/day) new URL(path, base) 대신 이어 붙인다.
+// API_BASE_URL 에 경로가 붙어 있을 수 있어(/api/studio) new URL(path, base) 대신 이어 붙인다.
 const buildURL = (path: string, query?: RequestOptions['query']): string => {
   const params = new URLSearchParams();
   Object.entries(query ?? {}).forEach(([key, value]) => {

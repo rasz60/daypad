@@ -18,7 +18,7 @@ function readEnv(file) {
 module.exports = {
   apps: [
     {
-      // 마이데이 API (Caddy /api/day/* → 127.0.0.1:PORT)
+      // 스튜디오 API (Caddy /api/studio/* → 127.0.0.1:PORT). 이름은 서버 설정과 맞추려고 day-api 그대로 둔다
       name: 'day-api',
       script: path.join(__dirname, 'backend/bin/day-api'),
       interpreter: 'none',

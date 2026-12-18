@@ -41,10 +41,14 @@ func writeError(w http.ResponseWriter, err error) {
 		status, code = http.StatusNotFound, "not_found"
 	case errors.Is(err, domain.ErrConflict):
 		status, code = http.StatusConflict, "conflict"
+	case errors.Is(err, domain.ErrTooMany):
+		status, code = http.StatusTooManyRequests, "too_many"
+	case errors.Is(err, domain.ErrReauth):
+		status, code = http.StatusConflict, "reauth"
 	}
 
 	if status >= http.StatusInternalServerError {
-		slog.Error("request failed", "error", err)
+		writeErrorLog(err)
 		writeJSON(w, status, errorBody{Error: code, Message: "요청을 처리할 수 없습니다."})
 		return
 	}
@@ -55,7 +59,7 @@ func writeError(w http.ResponseWriter, err error) {
 func userMessage(err error) string {
 	msg := err.Error()
 	for _, sentinel := range []error{
-		domain.ErrInvalidInput, domain.ErrUnauthorized, domain.ErrForbidden, domain.ErrNotFound, domain.ErrConflict,
+		domain.ErrInvalidInput, domain.ErrUnauthorized, domain.ErrForbidden, domain.ErrNotFound, domain.ErrConflict, domain.ErrTooMany, domain.ErrReauth,
 	} {
 		msg = strings.TrimSuffix(msg, ": "+sentinel.Error())
 	}
@@ -72,3 +76,5 @@ func decodeJSON(w http.ResponseWriter, r *http.Request, dst any) error {
 	}
 	return nil
 }
+
+func writeErrorLog(err error) { slog.Error("request failed", "error", err) }

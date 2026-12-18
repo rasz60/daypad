@@ -1,6 +1,7 @@
 import { useColorScheme } from 'react-native';
 
-// 모닥불 캠프(P-0005): 낮 = 맑은 숲, 밤(OS 다크 모드) = 별이 뜬 숲. 나무판 패널 + 4px 입체 테두리.
+// 스튜디오(P-0006) '방송 조정실': 회청색 패널 + 4px 입체 테두리, 채널마다 모니터 한 대.
+// 채널 색(yt · ig · toss)은 dataviz 검증기로 낮 · 밤 표면에서 색각 이상까지 확인한 값이다. 바꾸면 다시 검증한다.
 export interface Theme {
   dark: boolean;
   bg: string;
@@ -10,47 +11,43 @@ export interface Theme {
   edge: string;
   ink: string;
   muted: string;
-  accent: string;
-  onAccent: string;
-  green: string;
-  yellow: string;
-  ground: string;
-  ground2: string;
-  /** 사람별 색 (나 · 친구들) */
-  people: string[];
-  // 풍경
-  sky: [string, string, string];
-  star: string;
-  orb: string;
-  hill: string;
-  tree: string;
-  tree2: string;
-  trunk: string;
+  grid: string;
+  empty: string;
+  bezel: string;
+  bezelHi: string;
+  bezelLo: string;
+  bezelInk: string;
+  bezelMuted: string;
+  yt: string;
+  ig: string;
+  toss: string;
+  good: string;
+  warn: string;
+  bad: string;
+  btn: string;
+  onBtn: string;
+  focus: string;
 }
 
 const light: Theme = {
-  dark: false, bg: '#bfe0b4', panel: '#d6b27a', hi: '#ebd0a0', lo: '#9d7443', edge: '#3a2412', ink: '#2b1a0c', muted: '#5e4527',
-  accent: '#d9480f', onAccent: '#ffffff', green: '#2f8a3a', yellow: '#e3a800', ground: '#5a9a45', ground2: '#7dba5c',
-  people: ['#2f8a3a', '#1f6fb0', '#d9650a', '#8a5bd0'],
-  sky: ['#7ec8f0', '#a7dcf5', '#d4efc8'], star: '#7ec8f0', orb: '#ffe27a', hill: '#6fb86a', tree: '#2f7a3a', tree2: '#4aa04f', trunk: '#6b4423',
+  dark: false, bg: '#cfe0ec', panel: '#f4f8fb', hi: '#ffffff', lo: '#9fb6c8', edge: '#17324a', ink: '#10263a', muted: '#4a6378',
+  grid: '#d5e1ea', empty: '#dbe6ee', bezel: '#2b3a4a', bezelHi: '#4a5f74', bezelLo: '#121a23', bezelInk: '#d8e4ee', bezelMuted: '#9fb4c7',
+  yt: '#d93a2f', ig: '#b0359a', toss: '#2b6fd6', good: '#2f8a3a', warn: '#b87800', bad: '#c4321f', btn: '#17324a', onBtn: '#ffffff', focus: '#2b6fd6',
 };
 
 const dark: Theme = {
-  dark: true, bg: '#0c1712', panel: '#3a2a1a', hi: '#5a4129', lo: '#1b130b', edge: '#050805', ink: '#f3ead8', muted: '#c7b391',
-  accent: '#ff7a1a', onAccent: '#2b1200', green: '#5fbf5a', yellow: '#ffc23d', ground: '#0f2a1a', ground2: '#1a4026',
-  people: ['#5fbf5a', '#5fb4e8', '#ff9b4d', '#c39bff'],
-  sky: ['#0a1230', '#12204a', '#1d3560'], star: '#e8eeff', orb: '#f4f1d0', hill: '#14301f', tree: '#0f3a22', tree2: '#1b5a34', trunk: '#4a3018',
+  dark: true, bg: '#0f1f30', panel: '#1b2f45', hi: '#2c4a68', lo: '#0a1522', edge: '#050b12', ink: '#e6f0f8', muted: '#9fb4c7',
+  grid: '#2a4058', empty: '#24394f', bezel: '#0b141d', bezelHi: '#24364a', bezelLo: '#000000', bezelInk: '#d8e4ee', bezelMuted: '#9fb4c7',
+  yt: '#f2584c', ig: '#cf5fc4', toss: '#4b93f2', good: '#5fbf5a', warn: '#ffc23d', bad: '#ff6b5e', btn: '#e6f0f8', onBtn: '#0f1f30', focus: '#4b93f2',
 };
+
+export const THEMES = { light, dark } as const;
 
 export const useTheme = (): Theme => (useColorScheme() === 'dark' ? dark : light);
 
 export const space = (n: number): number => n * 4;
-export const fonts = { body: 'Galmuri11', bold: 'Galmuri11Bold', head: 'Galmuri14' } as const;
+export const fonts = { body: 'Galmuri11', bold: 'Galmuri11Bold', head: 'Galmuri14', mono: 'GalmuriMono11' } as const;
 
-/** 사람 id 로 색을 고른다. 내 것은 항상 첫 색 */
-export const personColor = (theme: Theme, ownerId: string, myId: string): string => {
-  if (ownerId === myId) return theme.people[0] ?? theme.green;
-  let h = 0;
-  for (const c of ownerId) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return theme.people[1 + (h % (theme.people.length - 1))] ?? theme.green;
-};
+export type Source = 'youtube' | 'instagram' | 'toss';
+export const sourceColor = (t: Theme, s: Source): string => (s === 'youtube' ? t.yt : s === 'instagram' ? t.ig : t.toss);
+export const SOURCE_NAME: Record<Source, string> = { youtube: 'YouTube', instagram: 'Instagram', toss: '앱인토스' };

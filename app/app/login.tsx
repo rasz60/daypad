@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 
 import { goToPortalLogin, usesPortalLogin } from '@/api/supabase';
-import { Campfire } from '@/components/Pixel';
+import { Sprite } from '@/components/Pixel';
 import { Button, Field, Loading, Message, Panel, Screen, T } from '@/components/ui';
 import { useAuth } from '@/hooks/useAuth';
 import { space } from '@/theme';
@@ -22,7 +22,7 @@ const Login = () => {
     if (usesPortalLogin && !loading && !signedIn) goToPortalLogin();
   }, [loading, signedIn]);
 
-  if (signedIn && !loading) return <Redirect href="/(tabs)" />;
+  if (signedIn && !loading) return <Redirect href="/" />;
   if (usesPortalLogin) return <Loading />;
 
   const submit = async (): Promise<void> => {
@@ -30,7 +30,7 @@ const Login = () => {
     setError('');
     try {
       await signIn(email, password);
-      router.replace('/(tabs)');
+      router.replace('/');
     } catch (err) {
       setError(err instanceof Error ? err.message : '로그인에 실패했어요.');
     } finally {
@@ -40,16 +40,16 @@ const Login = () => {
 
   return (
     <Screen>
-      <View style={{ alignItems: 'center', gap: space(2), paddingTop: space(8) }}>
-        <Campfire cell={6} />
-        <T variant="head">마이데이</T>
+      <View style={{ alignItems: 'center', gap: space(2), paddingTop: space(8), width: '100%', maxWidth: 420, alignSelf: 'center' }}>
+        <Sprite name="logo" cell={6} />
+        <T variant="head">스튜디오</T>
       </View>
-      <Panel>
+      <Panel style={{ width: '100%', maxWidth: 420, alignSelf: 'center' }}>
         <View style={{ gap: space(3) }}>
           <T variant="bold">로그인</T>
           <T variant="caption">ae:p 계정으로 로그인해요. 계정은 초대로만 만들 수 있어요.</T>
-          <Field label="이메일" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
-          <Field label="비밀번호" value={password} onChangeText={setPassword} secureTextEntry />
+          <Field label="이메일" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" autoComplete="email" spellCheck={false} />
+          <Field label="비밀번호" value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" />
           <Message text={error} />
           <Button title={busy ? '로그인하는 중…' : '로그인'} onPress={() => void submit()} disabled={busy} />
         </View>

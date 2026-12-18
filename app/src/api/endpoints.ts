@@ -1,40 +1,31 @@
-import type { DayEvent, Entry, EventInput, Friend, User } from '@/types';
+import { request } from '@/api/client';
+import type { ChannelSummary, Connection, Dashboard, Me, Provider, TossApp, TossSummary } from '@/types';
 
-import { request } from './client';
+export const fetchMe = (): Promise<Me> => request<Me>('/api/v1/me');
 
-export const fetchMe = (): Promise<User> => request<User>('/api/v1/me');
-export const renameMe = (displayName: string): Promise<User> =>
-  request<User>('/api/v1/me', { method: 'PATCH', body: { display_name: displayName } });
+export const fetchDashboard = (days: number): Promise<Dashboard> => request<Dashboard>('/api/v1/dashboard', { query: { days } });
 
-// ── 일기 ──
-export const listEntries = (from: string, to: string): Promise<Entry[]> =>
-  request<Entry[]>('/api/v1/entries', { query: { from, to } });
-export const getEntry = (date: string): Promise<Entry> => request<Entry>(`/api/v1/entries/${date}`);
-export const saveEntry = (date: string, input: { title: string; body: string; mood: number }): Promise<Entry> =>
-  request<Entry>(`/api/v1/entries/${date}`, { method: 'PUT', body: input });
-export const deleteEntry = (date: string): Promise<void> => request<void>(`/api/v1/entries/${date}`, { method: 'DELETE' });
+/** 동의 화면 주소. 브라우저를 그 주소로 보내면 공급자 → 콜백 → /studio/connect 로 돌아온다 */
+export const startConnect = (provider: Provider): Promise<{ url: string }> =>
+  request<{ url: string }>(`/api/v1/connect/${provider}/start`);
 
-// ── 일정 ──
-export const listEvents = (from: string, to: string): Promise<DayEvent[]> =>
-  request<DayEvent[]>('/api/v1/events', { query: { from, to } });
-export const createEvent = (input: EventInput): Promise<DayEvent> =>
-  request<DayEvent>('/api/v1/events', { method: 'POST', body: input });
-export const deleteEvent = (id: string): Promise<void> => request<void>(`/api/v1/events/${id}`, { method: 'DELETE' });
-export const setEventDone = (id: string, done: boolean): Promise<void> =>
-  request<void>(`/api/v1/events/${id}/done`, { method: 'PUT', body: { done } });
-export const inviteFriend = (eventId: string, friendUserId: string): Promise<void> =>
-  request<void>(`/api/v1/events/${eventId}/invites/${friendUserId}`, { method: 'PUT' });
-export const uninviteFriend = (eventId: string, friendUserId: string): Promise<void> =>
-  request<void>(`/api/v1/events/${eventId}/invites/${friendUserId}`, { method: 'DELETE' });
-export const respondEvent = (eventId: string, status: 'going' | 'declined'): Promise<void> =>
-  request<void>(`/api/v1/events/${eventId}/rsvp`, { method: 'PUT', body: { status } });
-export const listInvitations = (): Promise<DayEvent[]> => request<DayEvent[]>('/api/v1/invitations');
+export const fetchChannel = (id: string, days: number): Promise<ChannelSummary> =>
+  request<ChannelSummary>(`/api/v1/connections/${id}`, { query: { days } });
 
-// ── 친구 ──
-export const listFriends = (): Promise<Friend[]> => request<Friend[]>('/api/v1/friends');
-export const requestFriend = (email: string): Promise<void> =>
-  request<void>('/api/v1/friends', { method: 'POST', body: { email } });
-export const acceptFriend = (id: string): Promise<void> => request<void>(`/api/v1/friends/${id}/accept`, { method: 'POST' });
-export const removeFriend = (id: string): Promise<void> => request<void>(`/api/v1/friends/${id}`, { method: 'DELETE' });
-export const shareCalendar = (id: string, share: boolean): Promise<void> =>
-  request<void>(`/api/v1/friends/${id}/share`, { method: 'PUT', body: { share } });
+export const syncNow = (id: string): Promise<Connection> => request<Connection>(`/api/v1/connections/${id}/sync`, { method: 'POST' });
+
+export const disconnect = (id: string): Promise<void> => request<void>(`/api/v1/connections/${id}`, { method: 'DELETE' });
+
+export const createTossApp = (name: string): Promise<{ app: TossApp; key: string }> =>
+  request<{ app: TossApp; key: string }>('/api/v1/toss-apps', { method: 'POST', body: { name } });
+
+export const fetchTossApp = (id: string, days: number): Promise<TossSummary> =>
+  request<TossSummary>(`/api/v1/toss-apps/${id}`, { query: { days } });
+
+export const renameTossApp = (id: string, name: string): Promise<void> =>
+  request<void>(`/api/v1/toss-apps/${id}`, { method: 'PATCH', body: { name } });
+
+export const rotateTossKey = (id: string): Promise<{ key: string }> =>
+  request<{ key: string }>(`/api/v1/toss-apps/${id}/rotate-key`, { method: 'POST' });
+
+export const deleteTossApp = (id: string): Promise<void> => request<void>(`/api/v1/toss-apps/${id}`, { method: 'DELETE' });
